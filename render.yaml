@@ -11,7 +11,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    autoDeploy: true
+    autoDeployTrigger: commit
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /healthz
