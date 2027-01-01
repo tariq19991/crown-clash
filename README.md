@@ -1,4 +1,5 @@
 # Crown Clash — Card Battle Game
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/Dfy4Jw1H/cover-630x500.png" alt="cover 630x500" border="0"></a>
 
 **Live Online Demo (Render):** https://crown-clash-w7is.onrender.com  
 **itch.io Page:** https://tariq1999.itch.io/crown-clash  
@@ -99,6 +100,7 @@ Crown Clash includes a Web App Manifest and app icons. Open the game on your pho
 | Bottom bar | **Battle!** button, **Deck** preview and five tabs: **Shop, Cards, Battle, Clan, Events** |
 
 ### Battles
+<a href="https://ibb.co/DP8h9zX5"><img src="https://i.ibb.co/DP8h9zX5/01-main-menu.png" alt="01-main-menu" border="0"></a> <a href="https://ibb.co/ycKwHC7m"><img src="https://i.ibb.co/ycKwHC7m/02-card-collection.png" alt="02-card-collection" border="0"></a>
 
 - Press **Battle!** to choose **vs AI** (Easy / Medium / Legendary depending on your progress) or **Online** (Socket.io, 2 vs 2 — bots automatically complete the teams when needed).
 - Drag a card from your hand onto your half of the arena to deploy it. Your hand holds 4 cards and shows the next card beside it.
@@ -108,6 +110,7 @@ Crown Clash includes a Web App Manifest and app icons. Open the game on your pho
 - Battle HUD: timer, crowns, mute button, 4 interactive emotes and **Surrender**.
 
 ### Cards & Deck
+<a href="https://ibb.co/21KkHVZj"><img src="https://i.ibb.co/21KkHVZj/barbarian-barrel.png" alt="barbarian-barrel" border="0"></a> <a href="https://ibb.co/G3Vdz1k6"><img src="https://i.ibb.co/G3Vdz1k6/barbarian-king.png" alt="barbarian-king" border="0"></a> <a href="https://ibb.co/PsFFkZb4"><img src="https://i.ibb.co/PsFFkZb4/electro-wizard.png" alt="electro-wizard" border="0"></a> <a href="https://ibb.co/wZ4JT3yG"><img src="https://i.ibb.co/wZ4JT3yG/giant.png" alt="giant" border="0"></a> <a href="https://ibb.co/fzNWWcnN"><img src="https://i.ibb.co/fzNWWcnN/golden-knight.png" alt="golden-knight" border="0"></a>
 
 - 30 cards: 19 troops/buildings, 4 Champions with special abilities and 7 spells, balanced to Tournament Standard values with +10% HP and damage per upgrade level (max level 11).
 - Tap the **(i)** button on any card to inspect its stats, description and upgrade cost.
