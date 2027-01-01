@@ -18,7 +18,7 @@ Crown Clash is a fast-paced, real-time card battle game (Arabic / English) built
 | Operating System | Windows 10 / 11 (64-bit recommended) |
 | Disk Space | ~250 MB free space |
 | Browser | Chrome, Edge or Firefox (latest version) |
-| Internet | Only needed for the online (Socket.io) mode. Everything else — Phaser 3, the Cairo font, card art, sounds and the game server — is bundled locally, so all single-player modes work fully offline. |
+| Internet | Only needed for the online (Socket.io) mode. The installed Windows app connects to the public online server (`https://crown-clash-w7is.onrender.com`) for online matches; everything else — Phaser 3, the Cairo font, card art, sounds and the local game server — is bundled locally, so all single-player modes work fully offline. |
 | Manual source install only | Node.js 18 or newer (the Windows Setup includes a bundled Node.js runtime, so no separate Node.js installation is required) |
 
 ---
@@ -75,7 +75,7 @@ If you prefer to run the game directly from the project folder:
 
 ### Multiplayer on your local network
 
-Players on the same network can open `http://<your-computer-ip>:3000` in their browser. Online matchmaking uses Socket.io for a **2 vs 2** match and every player needs only a **4-card deck** (up to 8 cards). If fewer than 4 real players are waiting, the server fills the empty slots with AI bots after **7 seconds**, so you can always start a match.
+Players on the same network can open `http://<your-computer-ip>:3000` in their browser. Online matchmaking uses Socket.io for a **2 vs 2** match and every player needs only a **4-card deck** (up to 8 cards). If fewer than 4 real players are waiting, the server fills the empty slots with AI bots after **7 seconds**, so you can always start a match. The installed Windows app (and copies opened from `localhost` or a LAN address) automatically connects to the public online server `https://crown-clash-w7is.onrender.com`, so desktop and web players share the same matchmaking queue.
 
 ### Install as an app on phones (PWA)
 

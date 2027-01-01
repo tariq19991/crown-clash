@@ -5856,7 +5856,17 @@ let NET=null;
 function initNet(){
   if(NET) return NET;
   if(typeof io==='undefined') return null;
-  NET=io();
+  // The deployed website (https) uses its own origin. The installed Windows app and local/LAN
+  // copies connect to the public online server so every player shares the same matchmaking queue.
+  const OFFICIAL_ONLINE_SERVER='https://crown-clash-w7is.onrender.com';
+  if(location.protocol==='https:') NET=io();
+  else NET=io(OFFICIAL_ONLINE_SERVER,{timeout:90000,reconnectionAttempts:2});
+  NET.on('connect_error',()=>{
+    if($('waitModal').hidden) return;
+    const en=(typeof SAVE!=='undefined' && SAVE && SAVE.lang==='en');
+    $('waitModal').hidden=true;
+    gameAlert(en?'Could not connect to the online server. Check your internet connection and try again.':'تعذّر الاتصال بخادم الأونلاين. تحقق من اتصال الإنترنت وحاول مجدداً.',{title:en?'Online unavailable':'الأونلاين غير متاح',icon:'🌐'});
+  });
   NET.on('state',st=>{
     const G_=window.G;
     if(G_&&G_.online&&G_.applyState&&!G_.ended) G_.applyState(st);
