@@ -5634,13 +5634,15 @@ function upgrade(id){
 }
 
 function cardStats(id,lvl){
-  const U=UNITS[id], S=SPELLS[id];
+  const U=UNITS[id], S=SPELLS[id], m=levelMul(lvl);
   if(S){
-    if(S.dmg) return [['الضرر',S.dmg],['نصف القطر',S.radius]];
-    return [['نصف القطر',S.radius],['المدة (ث)',S.duration]];
+    // Every spell scales with its card level (+10% damage per level), and 35% of it hits towers.
+    const dmg=Math.round(S.dmg*m);
+    const towerDmg=Math.round(S.dmg*m*(ENGINE.TOWER_SPELL_MULT||0.35));
+    return [['الضرر',dmg],['الضرر على الأبراج',towerDmg]];
   }
-  const m=levelMul(lvl);
   const hp=Math.round(U.hp*m);
+  if(U.bombDmg) return [['ضرر القنبلة',Math.round(U.bombDmg*m)],['ضرر السقوط',Math.round((U.deathDmg||0)*m)],['الصحة',hp]];
   if(U.bomb) return [['ضرر القنبلة',Math.round(U.bomb*m)],['الصحة',hp]];
   if(U.building) return [['الصحة',hp],['الضرر لكل نبضة',Math.round(U.tickDmg*m)]];
   const dmg=Math.round(U.dmg*m);
@@ -5648,28 +5650,30 @@ function cardStats(id,lvl){
 }
 
 function cardInfoLine(id){
+  const en=(typeof SAVE!=='undefined' && SAVE && SAVE.lang==='en');
   const S=SPELLS[id];
   if(S){
-    const bits=['تعويذة'];
-    if(S.targets) bits.push('تصيب أقوى '+S.targets+' أهداف');
-    if(S.duration) bits.push('تأثير مستمر '+S.duration+' ث');
-    if(S.knock) bits.push('تدفع الأعداء');
-    if(id==='freeze') bits.push('تجمّد الأهداف');
-    if(id==='theLog') bits.push('تسحق الوحدات الأرضية');
-    if(id==='barbarianBarrel') bits.push('تستدعي 3 غوبلن');
+    const bits=[en?'Spell':'تعويذة'];
+    if(S.radius) bits.push(en?('Radius '+S.radius):('نصف القطر '+S.radius));
+    if(S.targets) bits.push(en?('Hits the '+S.targets+' strongest targets'):('تصيب أقوى '+S.targets+' أهداف'));
+    if(S.duration) bits.push(en?('Lasts '+S.duration+'s'):('تأثير مستمر '+S.duration+' ث'));
+    if(S.knock) bits.push(en?'Knocks enemies back':'تدفع الأعداء');
+    if(id==='freeze') bits.push(en?'Freezes enemies':'تجمّد الأهداف');
+    if(id==='theLog') bits.push(en?'Crushes ground troops':'تسحق الوحدات الأرضية');
+    if(id==='barbarianBarrel') bits.push(en?'Spawns 3 Goblins':'تستدعي 3 غوبلن');
     return bits.join(' · ');
   }
   const U=UNITS[id]; if(!U) return '';
   const bits=[];
-  if(U.champion) bits.push('بطل بقدرة خارقة');
-  else if(U.building) bits.push('مبنى دفاعي');
-  else if(U.kind==='ranged') bits.push('وحدة بعيدة المدى');
-  else bits.push('وحدة قتال قريبة المدى');
-  if(U.air) bits.push('جوية');
-  if(U.buildingsOnly) bits.push('تستهدف المباني والأبراج فقط');
-  if(U.count) bits.push(U.count+' أفراد');
-  if(U.splash) bits.push('ضرر جماعي');
-  if(U.jump) bits.push('تقفز فوق النهر');
+  if(U.champion) bits.push(en?'Champion with a special ability':'بطل بقدرة خارقة');
+  else if(U.building) bits.push(en?'Defensive building':'مبنى دفاعي');
+  else if(U.kind==='ranged') bits.push(en?'Ranged unit':'وحدة بعيدة المدى');
+  else bits.push(en?'Melee unit':'وحدة قتال قريبة المدى');
+  if(U.air) bits.push(en?'Air unit':'جوية');
+  if(U.buildingsOnly) bits.push(en?'Targets buildings and towers only':'تستهدف المباني والأبراج فقط');
+  if(U.count) bits.push(en?(U.count+' units'):(U.count+' أفراد'));
+  if(U.splash) bits.push(en?'Area damage':'ضرر جماعي');
+  if(U.jump) bits.push(en?'Jumps the river':'تقفز فوق النهر');
   return bits.join(' · ');
 }
 function openCard(id){
