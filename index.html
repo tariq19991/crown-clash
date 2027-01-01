@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -954,9 +954,9 @@ html[dir="ltr"] .end-box { direction:ltr; }
         <button id="startAiBtn" class="primary cr-modal-main">ابدأ المعركة ضد AI</button>
       </div>
       <div class="cr-mode-card">
-        <div class="cr-mode-title">🌐 لعب أونلاين (1 ضد 1 مباشر)</div>
-        <p class="cr-mode-desc">ادخل طابور المطابقة وابحث عن خصم حقيقي عبر Socket.io.</p>
-        <button id="startOnlineBtn" class="primary cr-modal-main blue">بحث عن خصم</button>
+        <div class="cr-mode-title">🌐 لعب أونلاين (2 ضد 2)</div>
+        <p class="cr-mode-desc">تحتاج 4 بطاقات فقط. ادخل الطابور للعب مع لاعبين حقيقيين عبر Socket.io — وإذا لم يكتمل العدد يُكمل الناقص ببوتات تلقائياً.</p>
+        <button id="startOnlineBtn" class="primary cr-modal-main blue">بحث عن لاعبين</button>
       </div>
       <button id="closeBattleMode" class="ghost">إغلاق</button>
     </div>
@@ -2082,23 +2082,39 @@ class Battle {
 }
 
 
-// ---- AI opponent (team 1 in solo games). It reads the battle and plays through the same rules as a player. ----
+// ---- AI opponent (team 1 in solo games, either team for online bots). It reads the battle and plays through the same rules as a player. ----
 function createAI(battle, pid, opts) {
   const think = opts.think || 1.5;
   const tactics = opts.tactics || 0;      // 0 basic, 1 counters and defence, 2 full tactics
   let timer = 2;
   let push = null;                         // { unit, supported } for the current heavy push
   const P = () => battle.players[pid];
+  const team = () => P().team;
   const has = id => P().hand.includes(id) && CARD_COST(id) <= P().elixir;
   const enemies = () => battle.units.filter(u => u.alive && u.team !== P().team);
   const cluster = (en, u, r) => en.filter(o => dist(o, u) < r);
   const centre = g => ({ x: g.reduce((s, o) => s + o.x, 0) / g.length, y: g.reduce((s, o) => s + o.y, 0) / g.length });
 
-  // units go on the AI's half; spells may go anywhere on the field
+  // Team 1 (top) owns the small-y half and team 0 (bottom) owns the large-y half.
+  // These helpers mirror every placement so online bots play correctly on BOTH teams.
+  const ownY = y => team() === 0 ? clamp(y, RIVER_BOT + 10, H - 30) : clamp(y, 30, RIVER_TOP - 10);
+  const behind = (y, d) => team() === 0 ? y + d : y - d;       // away from the river, towards own towers
+  const inThreatZone = (u, extra = 0) => team() === 0
+    ? u.y > RIVER_BOT - 90 - extra
+    : u.y < RIVER_TOP + 90 + extra;
+  const bridgePushY = () => team() === 0
+    ? Math.min(H - 40, RIVER_BOT + 150)
+    : Math.max(40, RIVER_TOP - 150);
+  const bridgeRushY = () => team() === 0 ? RIVER_BOT + 120 : RIVER_TOP - 120;
+  const fallbackY = () => team() === 0
+    ? Math.min(H - 40, RIVER_BOT + 110)
+    : Math.max(40, RIVER_TOP - 110);
+
+  // units go on the AI's own half; spells may go anywhere on the field
   const play = (id, x, y) => {
     if (!has(id)) return false;
     if (SPELLS[id]) return battle.play(pid, id, clamp(x, 0, W), clamp(y, 20, H - 20)).ok;
-    return battle.play(pid, id, clamp(x, 24, W - 24), clamp(y, 30, RIVER_TOP - 10)).ok;
+    return battle.play(pid, id, clamp(x, 24, W - 24), ownY(y)).ok;
   };
 
   // the player's recent placements on each lane (for counterattacks)
@@ -2110,7 +2126,7 @@ function createAI(battle, pid, opts) {
     else if (cost[1] >= 6 && cost[0] <= 1) open = 0;
     if (open < 0) return false;
     const fast = ['hogrider', 'skeletons', 'goblin'].find(id => has(id));
-    return fast ? play(fast, BRIDGES[open], RIVER_TOP - 120) : false;
+    return fast ? play(fast, BRIDGES[open], bridgeRushY()) : false;
   };
 
   const spells = en => {
@@ -2122,54 +2138,62 @@ function createAI(battle, pid, opts) {
       const g3f = cluster(en, u, 70);
       if (g3f.length >= 3 && has('fireball')) return play('fireball', centre(g3f).x, centre(g3f).y);
     }
-    const low = battle.towers.find(t => t.alive && t.team === 0 && t.hp < 350);
+    const low = battle.towers.find(t => t.alive && t.team !== P().team && t.hp < 350);
     if (low && has('fireball')) return play('fireball', low.x, low.y);
     return false;
   };
 
   const counter = en => {
-    const big = en.find(u => (u.cardId === 'giant' || u.cardId === 'pekka' || u.cardId === 'lumber') && u.y < RIVER_TOP + 90);
+    const big = en.find(u => (u.cardId === 'giant' || u.cardId === 'pekka' || u.cardId === 'lumber') && inThreatZone(u));
     if (big) {
-      if (has('spear')) return play('spear', big.x, big.y - 40);
-      if (has('inferno')) return play('inferno', big.x, RIVER_TOP - 110);
-      if (has('skeletons')) return play('skeletons', big.x, big.y - 30);
+      if (has('spear')) return play('spear', big.x, behind(big.y, 40));
+      if (has('inferno')) return play('inferno', big.x, team() === 0 ? RIVER_BOT + 110 : RIVER_TOP - 110);
+      if (has('skeletons')) return play('skeletons', big.x, behind(big.y, 30));
     }
-    const bal = en.find(u => u.balloon && u.y < RIVER_TOP + 120);
-    if (bal && has('archer')) return play('archer', bal.x, bal.y - 120);
+    const bal = en.find(u => u.balloon && inThreatZone(u, 30));
+    if (bal && has('archer')) return play('archer', bal.x, behind(bal.y, 120));
     const crowd = en.find(u => cluster(en, u, 70).length >= 3);
-    if (crowd && has('valkyrie')) return play('valkyrie', crowd.x, crowd.y - 40);
-    const rng = en.find(u => u.kind === 'ranged' && !u.air && u.y < RIVER_TOP + 100);
-    if (rng && has('knight')) return play('knight', rng.x, rng.y - 30);
-    const hog = en.find(u => u.cardId === 'hogrider' && u.y < RIVER_TOP + 100);
-    if (hog && has('knight')) return play('knight', hog.x, hog.y - 30);
-    const gob = en.find(u => u.bomber && u.y < RIVER_TOP + 100);
-    if (gob && has('spear')) return play('spear', gob.x, gob.y - 30);
+    if (crowd && has('valkyrie')) return play('valkyrie', crowd.x, behind(crowd.y, 40));
+    const rng = en.find(u => u.kind === 'ranged' && !u.air && inThreatZone(u, 10));
+    if (rng && has('knight')) return play('knight', rng.x, behind(rng.y, 30));
+    const hog = en.find(u => u.cardId === 'hogrider' && inThreatZone(u, 10));
+    if (hog && has('knight')) return play('knight', hog.x, behind(hog.y, 30));
+    const gob = en.find(u => u.bomber && inThreatZone(u, 10));
+    if (gob && has('spear')) return play('spear', gob.x, behind(gob.y, 30));
     return false;
   };
 
   const defend = (incoming, en) => {
-    const threat = incoming.slice().sort((a, b) => a.y - b.y)[0];
-    const tw = battle.towers.filter(t => t.alive && t.team === P().team).sort((a, b) => dist(a, threat) - dist(b, threat))[0];
+    const t = team();
+    const threat = incoming.slice().sort((a, b) => t === 0 ? b.y - a.y : a.y - b.y)[0];
+    const tw = battle.towers.filter(x => x.alive && x.team === P().team).sort((a, b) => dist(a, threat) - dist(b, threat))[0];
     if (!tw) return false;
     if (counter(en)) return true;
     const front = ['spear', 'knight', 'skeletons'].find(id => has(id));
     if (!front) return false;
-    play(front, threat.x, Math.min(RIVER_TOP - 30, Math.max(tw.y + 50, threat.y - 40)));
+    // place the defender between its tower and the river, just in front of the threat
+    const frontY = t === 0
+      ? Math.max(RIVER_BOT + 30, Math.min(tw.y - 50, threat.y + 40))
+      : Math.min(RIVER_TOP - 30, Math.max(tw.y + 50, threat.y - 40));
+    play(front, threat.x, frontY);
     const back = ['wizard', 'archer'].find(id => has(id));
-    if (back) play(back, tw.x, tw.y - 40);
+    if (back) play(back, tw.x, behind(tw.y, 40));
     return true;
   };
 
   const pushAttack = () => {
     if (push && !push.unit.alive) push = null;
-    if (push && !push.supported && push.unit.y < RIVER_TOP + 130) {
+    const t = team();
+    // support the heavy push while it is still on its way to the river
+    const beforeRiver = push && (t === 0 ? push.unit.y > RIVER_BOT - 130 : push.unit.y < RIVER_TOP + 130);
+    if (push && !push.supported && beforeRiver) {
       const sup = ['wizard', 'archer', 'knight'].find(id => has(id));
-      if (sup) { push.supported = true; return play(sup, push.unit.x, push.unit.y - 40); }
+      if (sup) { push.supported = true; return play(sup, push.unit.x, behind(push.unit.y, 40)); }
     }
     if (!push && P().elixir >= 8) {
       const heavy = ['giant', 'pekka', 'balloon'].find(id => has(id));
       if (heavy) {
-        play(heavy, BRIDGES[Math.random() < 0.5 ? 0 : 1], Math.max(40, RIVER_TOP - 150));
+        play(heavy, BRIDGES[Math.random() < 0.5 ? 0 : 1], bridgePushY());
         const unit = battle.units.filter(u => u.alive && u.team === P().team && u.cardId === heavy).pop();
         if (unit) push = { unit, supported: false };
         return true;
@@ -2197,15 +2221,16 @@ function createAI(battle, pid, opts) {
   const act = () => {
     if (useAbility()) return;
     const en = enemies();
+    const t = team();
     if (tactics >= 2 && spells(en)) return;
-    const incoming = en.filter(u => u.y < RIVER_TOP + 90);
+    const incoming = en.filter(u => inThreatZone(u));
     if (incoming.length && tactics >= 1 && defend(incoming, en)) return;
     if (tactics >= 2 && counterLane()) return;
     if (tactics >= 1 && pushAttack()) return;
     const floor = tactics >= 1 ? 9 : 7;
     if (P().elixir >= floor) {
       const ids = P().hand.filter(id => CARD_COST(id) <= P().elixir);
-      if (ids.length) play(ids[Math.floor(Math.random() * ids.length)], W / 2 + (Math.random() - 0.5) * 200, RIVER_TOP - 110);
+      if (ids.length) play(ids[Math.floor(Math.random() * ids.length)], W / 2 + (Math.random() - 0.5) * 200, fallbackY());
     }
   };
 
@@ -2524,11 +2549,20 @@ function startEventAI(mode){
   if(mode==='mirror'){ startBattle({mode:'mirror', aiDeck:SAVE.deck.slice()}); return; }
   startBattle({mode});
 }
+function onlineWaitText(count, needed, botIn, mode){
+  const en=(typeof SAVE!=='undefined' && SAVE && SAVE.lang==='en');
+  const base = en ? ('Searching for other players... ('+count+'/'+needed+')') : ('جاري البحث عن لاعبين آخرين... ('+count+'/'+needed+')');
+  const modeName = mode ? (typeof i18nT==='function' ? i18nT(MODE_TITLE[mode]||'') : (MODE_TITLE[mode]||'')) : '';
+  const modeTxt = modeName ? (en ? (' · '+modeName) : (' ('+modeName+')')) : '';
+  const botTxt = botIn>0 ? (en ? (' — bots fill empty slots in '+botIn+'s') : (' — سيُكمل الناقص ببوتات خلال '+botIn+' ث')) : '';
+  return base + modeTxt + botTxt;
+}
 function startOnlineEvent(mode){
+  if(mode!=='draft' && SAVE.deck.length<4){ gameAlert('تحتاج 4 بطاقات على الأقل للعب أونلاين.', {title:'اللعب أونلاين', icon:'🃏'}); return; }
   const net=initNet();
   if(!net){ gameAlert('لعب الأونلاين يحتاج تشغيل الخادم أولاً.', {title:'اللعب أونلاين', icon:'🌐'}); return; }
   ac();
-  $('waitText').textContent='جاري البحث عن لاعبين آخرين... ('+MODE_TITLE[mode]+')';
+  $('waitText').textContent=onlineWaitText(1, 4, 0, mode);
   $('waitModal').hidden=false;
   const deck=onlineDeckForMode(mode);
   net.emit('queue:join',{deck,levels:SAVE.levels,mode});
@@ -2538,7 +2572,7 @@ function startOnlineEvent(mode){
 
 /* ==================== الحفظ ==================== */
 const SAVE_KEY='clashCards_save_v1';
-const DEFAULT_SAVE={gold:200,trophies:0,gems:50,levels:{},deck:['knight','archer','giant','fireball'],chests:0,difficulty:'easy',trainStage:0,trainWins:0,owned:['knight','archer','giant','fireball'],newCards:[],eventWins:{},roadClaimed:[],bestTrophies:0,leagueClaimed:[],winStreak:0,goldenSteps:0,playerName:'اللاعب',clanName:'فرسان العرب',lastDailyGift:0,passClaimed:0,passBonus:0,quests:null,history:[],loginStreak:0,lastLoginClaim:'',guideSeen:false,towerSkin:'classic',lang:'ar',clanChat:[]};
+const DEFAULT_SAVE={gold:200,trophies:0,gems:50,levels:{},deck:['knight','archer','giant','fireball'],chests:0,difficulty:'easy',trainStage:0,trainWins:0,owned:['knight','archer','giant','fireball'],newCards:[],eventWins:{},roadClaimed:[],bestTrophies:0,leagueClaimed:[],winStreak:0,goldenSteps:0,playerName:'اللاعب',clanName:'فرسان العرب',lastDailyGift:0,passClaimed:0,passBonus:0,quests:null,history:[],loginStreak:0,lastLoginClaim:'',guideSeen:false,towerSkin:'classic',lang:'en',langChosen:false,clanChat:[]};
 let SAVE;
 try{
   SAVE=Object.assign({},DEFAULT_SAVE,JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'));
@@ -2564,7 +2598,9 @@ try{
   if(typeof SAVE.lastLoginClaim!=='string') SAVE.lastLoginClaim='';
   if(typeof SAVE.guideSeen!=='boolean') SAVE.guideSeen=false;
   if(typeof SAVE.towerSkin!=='string') SAVE.towerSkin='classic';
-  if(SAVE.lang!=='en'&&SAVE.lang!=='ar') SAVE.lang='ar';
+  // English is the default language after installation; a manual language choice is remembered
+  if(SAVE.langChosen!==true){ SAVE.lang='en'; }
+  if(SAVE.lang!=='en'&&SAVE.lang!=='ar') SAVE.lang='en';
   if(typeof SAVE.lastDailyGift!=='number') SAVE.lastDailyGift=0;
   if(!SAVE.playerName) SAVE.playerName='اللاعب';
   if(!SAVE.clanName) SAVE.clanName='فرسان العرب';
@@ -3030,7 +3066,10 @@ class Battle extends Phaser.Scene{
     if(this.online){
       const info=cfg.online, o=$('oppInfo');
       o.hidden=false;
-      o.textContent='🌐 فريقك: '+(info.mates.length?info.mates.join(' و '):'—')+' · الخصم: '+info.foes.join(' و ')+' · فريق '+(info.team===0?'أزرق':'أحمر')+(info.leader?' (قائد)':'');
+      { const _en=(typeof SAVE!=='undefined' && SAVE && SAVE.lang==='en'); const _sep=_en?' & ':' و ';
+        o.textContent=_en
+          ? ('🌐 Your team: '+(info.mates.length?info.mates.join(_sep):'—')+' · Opponent: '+info.foes.join(_sep)+' · '+(info.team===0?'Blue':'Red')+' team'+(info.leader?' (Leader)':''))
+          : ('🌐 فريقك: '+(info.mates.length?info.mates.join(_sep):'—')+' · الخصم: '+info.foes.join(_sep)+' · فريق '+(info.team===0?'أزرق':'أحمر')+(info.leader?' (قائد)':'')); }
       for(const [k,d] of []){
         try{
           if(k==='place') this.remotePlace(d);
@@ -4105,7 +4144,10 @@ class OnlineBattle extends Phaser.Scene {
     const info=cfg.online;
     const o=$('oppInfo');
     o.hidden=false;
-    o.textContent='🌐 فريقك: '+(info.mates.length?info.mates.join(' و '):'—')+' · الخصم: '+info.foes.join(' و ');
+    { const _en=(typeof SAVE!=='undefined' && SAVE && SAVE.lang==='en'); const _sep=_en?' & ':' و ';
+      o.textContent=_en
+        ? ('🌐 Your team: '+(info.mates.length?info.mates.join(_sep):'—')+' · Opponent: '+info.foes.join(_sep))
+        : ('🌐 فريقك: '+(info.mates.length?info.mates.join(_sep):'—')+' · الخصم: '+info.foes.join(_sep)); }
     if(cfg.local) this.setupLocal(cfg);
     renderHand();
     this.updateHUD();
@@ -5527,8 +5569,8 @@ function renderMenu(){
   if(dkBadge){ dkBadge.textContent=deckMissing; dkBadge.hidden=deckMissing===0; dkBadge.title=deckMissing?`ينقص ${deckMissing} بطاقات لإكمال التشكيلة (٨ بطاقات)`:'التشكيلة مكتملة 8/8'; }
   const canLocalBattle=SAVE.deck.length>=4;
   const startBtn=$('startBtn'); if(startBtn) startBtn.disabled=!canLocalBattle;
-  const onlineBtn=$('onlineBtn'); if(onlineBtn) onlineBtn.disabled=SAVE.deck.length<8;
-  const soBtn=$('startOnlineBtn'); if(soBtn){ soBtn.disabled=SAVE.deck.length<8; soBtn.style.opacity=SAVE.deck.length<8?'.6':'1'; soBtn.title=SAVE.deck.length<8?'تحتاج 8 بطاقات للعب أونلاين':''; }
+  const onlineBtn=$('onlineBtn'); if(onlineBtn) onlineBtn.disabled=SAVE.deck.length<4;
+  const soBtn=$('startOnlineBtn'); if(soBtn){ soBtn.disabled=SAVE.deck.length<4; soBtn.style.opacity=SAVE.deck.length<4?'.6':'1'; soBtn.title=SAVE.deck.length<4?'تحتاج 4 بطاقات على الأقل للعب أونلاين':''; }
   const battleMain=$('battleMainBtn'); if(battleMain) { battleMain.disabled=!canLocalBattle; battleMain.style.opacity=canLocalBattle?'1':'.65'; battleMain.title=canLocalBattle?'':'اختر 4 بطاقات على الأقل للقتال'; }
 
   renderChestSlots();
@@ -5822,7 +5864,7 @@ function initNet(){
   });
   NET.on('play:rejected',d=>flashHand(d.cardId));
   NET.on('emote',d=>{ const G_=window.G; if(G_&&G_.online&&!G_.ended) G_.showEmote(d.e,true,d.same); });
-  NET.on('queue:status',st=>{ $('waitText').textContent='جاري البحث عن لاعبين آخرين... ('+st.count+'/'+st.needed+')'; });
+  NET.on('queue:status',st=>{ $('waitText').textContent=onlineWaitText(st.count, st.needed, st.botFillIn||0, st.mode||null); });
   NET.on('queue:error',e=>{ gameAlert('تعذّر البحث: '+e.reason, {title:'تعذّر البحث', icon:'🌐'}); $('waitModal').hidden=true; });
   NET.on('match:start',info=>{
     window.PENDING_STATE=null;
@@ -5838,12 +5880,12 @@ function initNet(){
 function openBattleMode(){ const m=$('battleModeModal'); if(m){ m.hidden=false; } renderMenu(); }
 $('onlineBtn').onclick=openBattleMode;
 const startOnline = ()=>{
-  if(SAVE.deck.length<8){ gameAlert('تحتاج تشكيلة من 8 بطاقات للعب أونلاين — أكمل تشكيلتك من تبويب البطاقات.', {title:'اللعب أونلاين', icon:'🃏'}); return; }
+  if(SAVE.deck.length<4){ gameAlert('تحتاج 4 بطاقات على الأقل للعب أونلاين.', {title:'اللعب أونلاين', icon:'🃏'}); return; }
   const net=initNet();
   if(!net){ gameAlert('الأونلاين غير متاح. شغّل الخادم أولاً:\n npm install\n node server.js\n ثم افتح اللعبة من نفس الخادم', {title:'اللعب أونلاين', icon:'🌐'}); return; }
   ac();
   const bm=$('battleModeModal'); if(bm) bm.hidden=true;
-  $('waitText').textContent='جاري البحث عن خصم...';
+  $('waitText').textContent=onlineWaitText(1, 4, 0, null);
   $('waitModal').hidden=false;
   net.emit('queue:join',{deck:SAVE.deck.slice(),levels:SAVE.levels,mode:'normal'});
 };

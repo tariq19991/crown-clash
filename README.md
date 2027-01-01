@@ -75,7 +75,7 @@ If you prefer to run the game directly from the project folder:
 
 ### Multiplayer on your local network
 
-Players on the same network can open `http://<your-computer-ip>:3000` in their browser. Online matchmaking uses Socket.io and needs **4 players** for a 2 vs 2 match; each player needs a complete **8-card deck**.
+Players on the same network can open `http://<your-computer-ip>:3000` in their browser. Online matchmaking uses Socket.io for a **2 vs 2** match and every player needs only a **4-card deck** (up to 8 cards). If fewer than 4 real players are waiting, the server fills the empty slots with AI bots after **7 seconds**, so you can always start a match.
 
 ### Install as an app on phones (PWA)
 
@@ -97,10 +97,10 @@ Crown Clash includes a Web App Manifest and app icons. Open the game on your pho
 
 ### Battles
 
-- Press **Battle!** to choose **vs AI** (Easy / Medium / Legendary depending on your progress) or **Online** (Socket.io, 2 vs 2).
+- Press **Battle!** to choose **vs AI** (Easy / Medium / Legendary depending on your progress) or **Online** (Socket.io, 2 vs 2 — bots automatically complete the teams when needed).
 - Drag a card from your hand onto your half of the arena to deploy it. Your hand holds 4 cards and shows the next card beside it.
 - Spend **Elixir** (regenerates over time, double in the last minute) to play cards. Destroy enemy towers to collect **crowns**; destroy the King's Tower to win the match.
-- Each player starts with a **4-card deck**. Win battles to earn trophies; at 100 trophies Arena 2 unlocks and your deck grows automatically, reaching 8/8 at 250 trophies. Online play requires an 8-card deck.
+- Each player starts with a **4-card deck**. Win battles to earn trophies; at 100 trophies Arena 2 unlocks and your deck grows automatically, reaching 8/8 at 250 trophies. Online play works with any deck of **4 to 8 cards** — the starting 4-card deck is enough.
 - **Champions** (Little Prince, Golden Knight, Archer Queen, Barbarian King) have a special ability button above the Elixir bar.
 - Battle HUD: timer, crowns, mute button, 4 interactive emotes and **Surrender**.
 
@@ -125,7 +125,7 @@ Crown Clash includes a Web App Manifest and app icons. Open the game on your pho
 
 ## 5. Language
 
-Click the **EN** button in the top bar (or go to **Settings → Language**) to switch the whole interface to English (left-to-right). Click **ع** to return to Arabic (right-to-left). The selected language is saved with your progress.
+The interface starts in **English (left-to-right)** by default, including after installation. Click the language button in the top bar (it shows **ع** while English is active) or go to **Settings → Language** to switch to Arabic (right-to-left); the button then shows **EN** to switch back. A manual choice is saved with your progress.
 
 ---
 
@@ -136,8 +136,8 @@ Click the **EN** button in the top bar (or go to **Settings → Language**) to s
 | Browser does not open / "can't connect" | Make sure the **Crown Clash Server** window is running. Wait 2–3 seconds and refresh `http://localhost:3000`. |
 | Port 3000 already in use | Close any other game/server window using port 3000, then launch again. |
 | The page looks outdated after an update | Hard refresh with **Ctrl + F5**. |
-| Online "Find Opponent" keeps searching | Online matches are 2 vs 2 and need 4 players in the queue, and a complete **8-card deck**. |
-| Online button disabled / message about 8 cards | Complete your deck to 8 cards in the **Cards** tab first. |
+| Online "Find Players" keeps searching | Matchmaking waits up to **7 seconds** for real players and then fills the remaining slots with bots. Check the waiting message for the countdown; if an error appears, make sure you have at least **4 cards** in your deck. |
+| Online button disabled / message about 4 cards | Keep at least **4 cards** in your deck (Cards tab). Decks of 4–8 cards are all accepted online. |
 | Language looks reversed | Use the **EN / ع** button in the top bar to switch direction; clear cache or press Ctrl+F5 if needed. |
 | Reset progress | Open Settings in your browser's site data for `localhost:3000` and delete the local storage key `clashCards_save_v1` (this clears coins, cards, trophies, quests and settings). |
 | Windows Firewall prompt | Allow Node.js on private networks if you want friends on your LAN to join online games. |
@@ -190,7 +190,7 @@ Quick start:
 2. On <https://dashboard.render.com> choose **New + → Blueprint**, select the repository and click **Apply**.
 3. Open the generated URL (for example `https://crown-clash.onrender.com`). Online multiplayer works through Socket.io on the same domain.
 
-> Free Render services sleep after ~15 minutes of inactivity, so the first visit may take 30–60 seconds. Multiplayer rooms live in server memory and the online queue needs 4 players (2v2) with full 8-card decks.
+> Free Render services sleep after ~15 minutes of inactivity, so the first visit may take 30–60 seconds. Multiplayer rooms live in server memory. Online matchmaking is 2v2: every player needs only **4 cards** (up to 8), and if fewer than 4 real players are waiting the server fills the empty slots with bots after **7 seconds**.
 
 ## 9. Credits & Contact
 

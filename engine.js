@@ -876,23 +876,39 @@ class Battle {
 }
 
 
-// ---- AI opponent (team 1 in solo games). It reads the battle and plays through the same rules as a player. ----
+// ---- AI opponent (team 1 in solo games, either team for online bots). It reads the battle and plays through the same rules as a player. ----
 function createAI(battle, pid, opts) {
   const think = opts.think || 1.5;
   const tactics = opts.tactics || 0;      // 0 basic, 1 counters and defence, 2 full tactics
   let timer = 2;
   let push = null;                         // { unit, supported } for the current heavy push
   const P = () => battle.players[pid];
+  const team = () => P().team;
   const has = id => P().hand.includes(id) && CARD_COST(id) <= P().elixir;
   const enemies = () => battle.units.filter(u => u.alive && u.team !== P().team);
   const cluster = (en, u, r) => en.filter(o => dist(o, u) < r);
   const centre = g => ({ x: g.reduce((s, o) => s + o.x, 0) / g.length, y: g.reduce((s, o) => s + o.y, 0) / g.length });
 
-  // units go on the AI's half; spells may go anywhere on the field
+  // Team 1 (top) owns the small-y half and team 0 (bottom) owns the large-y half.
+  // These helpers mirror every placement so online bots play correctly on BOTH teams.
+  const ownY = y => team() === 0 ? clamp(y, RIVER_BOT + 10, H - 30) : clamp(y, 30, RIVER_TOP - 10);
+  const behind = (y, d) => team() === 0 ? y + d : y - d;       // away from the river, towards own towers
+  const inThreatZone = (u, extra = 0) => team() === 0
+    ? u.y > RIVER_BOT - 90 - extra
+    : u.y < RIVER_TOP + 90 + extra;
+  const bridgePushY = () => team() === 0
+    ? Math.min(H - 40, RIVER_BOT + 150)
+    : Math.max(40, RIVER_TOP - 150);
+  const bridgeRushY = () => team() === 0 ? RIVER_BOT + 120 : RIVER_TOP - 120;
+  const fallbackY = () => team() === 0
+    ? Math.min(H - 40, RIVER_BOT + 110)
+    : Math.max(40, RIVER_TOP - 110);
+
+  // units go on the AI's own half; spells may go anywhere on the field
   const play = (id, x, y) => {
     if (!has(id)) return false;
     if (SPELLS[id]) return battle.play(pid, id, clamp(x, 0, W), clamp(y, 20, H - 20)).ok;
-    return battle.play(pid, id, clamp(x, 24, W - 24), clamp(y, 30, RIVER_TOP - 10)).ok;
+    return battle.play(pid, id, clamp(x, 24, W - 24), ownY(y)).ok;
   };
 
   // the player's recent placements on each lane (for counterattacks)
@@ -904,7 +920,7 @@ function createAI(battle, pid, opts) {
     else if (cost[1] >= 6 && cost[0] <= 1) open = 0;
     if (open < 0) return false;
     const fast = ['hogrider', 'skeletons', 'goblin'].find(id => has(id));
-    return fast ? play(fast, BRIDGES[open], RIVER_TOP - 120) : false;
+    return fast ? play(fast, BRIDGES[open], bridgeRushY()) : false;
   };
 
   const spells = en => {
@@ -916,54 +932,62 @@ function createAI(battle, pid, opts) {
       const g3f = cluster(en, u, 70);
       if (g3f.length >= 3 && has('fireball')) return play('fireball', centre(g3f).x, centre(g3f).y);
     }
-    const low = battle.towers.find(t => t.alive && t.team === 0 && t.hp < 350);
+    const low = battle.towers.find(t => t.alive && t.team !== P().team && t.hp < 350);
     if (low && has('fireball')) return play('fireball', low.x, low.y);
     return false;
   };
 
   const counter = en => {
-    const big = en.find(u => (u.cardId === 'giant' || u.cardId === 'pekka' || u.cardId === 'lumber') && u.y < RIVER_TOP + 90);
+    const big = en.find(u => (u.cardId === 'giant' || u.cardId === 'pekka' || u.cardId === 'lumber') && inThreatZone(u));
     if (big) {
-      if (has('spear')) return play('spear', big.x, big.y - 40);
-      if (has('inferno')) return play('inferno', big.x, RIVER_TOP - 110);
-      if (has('skeletons')) return play('skeletons', big.x, big.y - 30);
+      if (has('spear')) return play('spear', big.x, behind(big.y, 40));
+      if (has('inferno')) return play('inferno', big.x, team() === 0 ? RIVER_BOT + 110 : RIVER_TOP - 110);
+      if (has('skeletons')) return play('skeletons', big.x, behind(big.y, 30));
     }
-    const bal = en.find(u => u.balloon && u.y < RIVER_TOP + 120);
-    if (bal && has('archer')) return play('archer', bal.x, bal.y - 120);
+    const bal = en.find(u => u.balloon && inThreatZone(u, 30));
+    if (bal && has('archer')) return play('archer', bal.x, behind(bal.y, 120));
     const crowd = en.find(u => cluster(en, u, 70).length >= 3);
-    if (crowd && has('valkyrie')) return play('valkyrie', crowd.x, crowd.y - 40);
-    const rng = en.find(u => u.kind === 'ranged' && !u.air && u.y < RIVER_TOP + 100);
-    if (rng && has('knight')) return play('knight', rng.x, rng.y - 30);
-    const hog = en.find(u => u.cardId === 'hogrider' && u.y < RIVER_TOP + 100);
-    if (hog && has('knight')) return play('knight', hog.x, hog.y - 30);
-    const gob = en.find(u => u.bomber && u.y < RIVER_TOP + 100);
-    if (gob && has('spear')) return play('spear', gob.x, gob.y - 30);
+    if (crowd && has('valkyrie')) return play('valkyrie', crowd.x, behind(crowd.y, 40));
+    const rng = en.find(u => u.kind === 'ranged' && !u.air && inThreatZone(u, 10));
+    if (rng && has('knight')) return play('knight', rng.x, behind(rng.y, 30));
+    const hog = en.find(u => u.cardId === 'hogrider' && inThreatZone(u, 10));
+    if (hog && has('knight')) return play('knight', hog.x, behind(hog.y, 30));
+    const gob = en.find(u => u.bomber && inThreatZone(u, 10));
+    if (gob && has('spear')) return play('spear', gob.x, behind(gob.y, 30));
     return false;
   };
 
   const defend = (incoming, en) => {
-    const threat = incoming.slice().sort((a, b) => a.y - b.y)[0];
-    const tw = battle.towers.filter(t => t.alive && t.team === P().team).sort((a, b) => dist(a, threat) - dist(b, threat))[0];
+    const t = team();
+    const threat = incoming.slice().sort((a, b) => t === 0 ? b.y - a.y : a.y - b.y)[0];
+    const tw = battle.towers.filter(x => x.alive && x.team === P().team).sort((a, b) => dist(a, threat) - dist(b, threat))[0];
     if (!tw) return false;
     if (counter(en)) return true;
     const front = ['spear', 'knight', 'skeletons'].find(id => has(id));
     if (!front) return false;
-    play(front, threat.x, Math.min(RIVER_TOP - 30, Math.max(tw.y + 50, threat.y - 40)));
+    // place the defender between its tower and the river, just in front of the threat
+    const frontY = t === 0
+      ? Math.max(RIVER_BOT + 30, Math.min(tw.y - 50, threat.y + 40))
+      : Math.min(RIVER_TOP - 30, Math.max(tw.y + 50, threat.y - 40));
+    play(front, threat.x, frontY);
     const back = ['wizard', 'archer'].find(id => has(id));
-    if (back) play(back, tw.x, tw.y - 40);
+    if (back) play(back, tw.x, behind(tw.y, 40));
     return true;
   };
 
   const pushAttack = () => {
     if (push && !push.unit.alive) push = null;
-    if (push && !push.supported && push.unit.y < RIVER_TOP + 130) {
+    const t = team();
+    // support the heavy push while it is still on its way to the river
+    const beforeRiver = push && (t === 0 ? push.unit.y > RIVER_BOT - 130 : push.unit.y < RIVER_TOP + 130);
+    if (push && !push.supported && beforeRiver) {
       const sup = ['wizard', 'archer', 'knight'].find(id => has(id));
-      if (sup) { push.supported = true; return play(sup, push.unit.x, push.unit.y - 40); }
+      if (sup) { push.supported = true; return play(sup, push.unit.x, behind(push.unit.y, 40)); }
     }
     if (!push && P().elixir >= 8) {
       const heavy = ['giant', 'pekka', 'balloon'].find(id => has(id));
       if (heavy) {
-        play(heavy, BRIDGES[Math.random() < 0.5 ? 0 : 1], Math.max(40, RIVER_TOP - 150));
+        play(heavy, BRIDGES[Math.random() < 0.5 ? 0 : 1], bridgePushY());
         const unit = battle.units.filter(u => u.alive && u.team === P().team && u.cardId === heavy).pop();
         if (unit) push = { unit, supported: false };
         return true;
@@ -991,15 +1015,16 @@ function createAI(battle, pid, opts) {
   const act = () => {
     if (useAbility()) return;
     const en = enemies();
+    const t = team();
     if (tactics >= 2 && spells(en)) return;
-    const incoming = en.filter(u => u.y < RIVER_TOP + 90);
+    const incoming = en.filter(u => inThreatZone(u));
     if (incoming.length && tactics >= 1 && defend(incoming, en)) return;
     if (tactics >= 2 && counterLane()) return;
     if (tactics >= 1 && pushAttack()) return;
     const floor = tactics >= 1 ? 9 : 7;
     if (P().elixir >= floor) {
       const ids = P().hand.filter(id => CARD_COST(id) <= P().elixir);
-      if (ids.length) play(ids[Math.floor(Math.random() * ids.length)], W / 2 + (Math.random() - 0.5) * 200, RIVER_TOP - 110);
+      if (ids.length) play(ids[Math.floor(Math.random() * ids.length)], W / 2 + (Math.random() - 0.5) * 200, fallbackY());
     }
   };
 

@@ -34,7 +34,7 @@
  "توليد 4 مهام عشوائية جديدة · تحتفظ بنقاط المهام الحالية": "Generate 4 new random quests · your quest points are kept",
  "✨ خطوة ذهبية! حماية من خسارة الكؤوس في المباراة القادمة": "✨ Golden step! Protection from losing cups in the next match",
  "🎉 وصلت إلى 100 نقطة! استلم صندوق المهام الملكي مجاناً.": "🎉 You reached 100 points! Claim the Royal Quest Chest for free.",
- "ادخل طابور المطابقة وابحث عن خصم حقيقي عبر Socket.io.": "Join the matchmaking queue and find a real opponent via Socket.io.",
+ "ادخل طابور المطابقة وابحث عن خصم حقيقي عبر Socket.io.": "Join the matchmaking queue and play with real players via Socket.io.",
  "دقيقتان فقط بإكسير 2x، وأول برج يُدمَّر يحسم المعركة": "Only 2 minutes with 2x Elixir — the first tower destroyed wins the match",
  "كل البطاقات (اضغط (i) للمعلومات / الترقية / اختيار)": "All Cards (tap (i) for info / upgrade / pick)",
  "تقدّم عبر الساحات السبع وافتح البطاقات والمكافآت": "Progress through the 7 arenas and unlock cards & rewards",
@@ -96,7 +96,7 @@
  "انتهى الوقت بفارق في التيجان": "Time ran out — decided by crowns",
  "ثم افتح اللعبة من نفس الخادم": "Then open the game from the same server",
  "جاري تجهيز الساحة الملكية...": "Preparing the royal arena...",
- "🌐 لعب أونلاين (1 ضد 1 مباشر)": "🌐 Play Online (Live 1v1)",
+ "🌐 لعب أونلاين (1 ضد 1 مباشر)": "🌐 Play Online (2v2)",
  "البطاقات المفتوحة (Unlocks)": "Unlocked Cards",
  "تحتاج 8 بطاقات للعب أونلاين": "You need 8 cards to play online",
  "تحميل صور البطاقات الـ30...": "Loading 30 card artworks...",
@@ -130,7 +130,7 @@
  "المهام اليومية والجوائز": "Daily Quests & Rewards",
  "انشر 3 مباني في المعارك": "Deploy 3 buildings in battles",
  "جاري تحميل صراع التيجان": "Loading Clash of Crowns",
- "صراع الإكسير في المنتصف": "Elixir struggle in the middle",
+ "صراع الإكسير في المنتصف": "Elixir Clash in the Center",
  "مباراة ودية — بدون كؤوس": "Friendly match — no trophies",
  "🏆 أبطال العالم (Top 10)": "🏆 World Top 10",
  "أفضل كؤوس الموسم: 1100": "Best season trophies: 1100",
@@ -182,7 +182,7 @@
  "✨ · سلسلة انتصارات:": "✨ · Winning streak:",
  "ابدأ المعركة ضد AI": "Start Battle vs AI",
  "اكتملت مهمة يومية!": "Daily quest completed!",
- "الإكسير السباعي 7x": "Seventh Elixir 7x",
+ "الإكسير السباعي 7x": "7x Elixir",
  "جيش الهياكل المطور": "Developed army of structures",
  "سيد العرش لورد كاي": "Lord of the throne, Lord Kai",
  "لم تدخل الدوري بعد": "Not in the League yet",
@@ -268,7 +268,7 @@
  "المعركة بدأت!": "Battle started!",
  "المعركة تبدأ!": "Battle Start!",
  "الملكة أورورا": "Queen Aurora",
- "الموت المفاجئ": "Sudden death",
+ "الموت المفاجئ": "Sudden Death",
  "الوقت الإضافي": "Extra time",
  "برميل الغوبلن": "Goblin Barrel",
  "تجمّد الأهداف": "Freezes enemies",
@@ -281,7 +281,7 @@
  "غوبلن البرميل": "Barrel Goblin",
  "متابعة القتال": "Keep Fighting",
  "معركة أونلاين": "Online battle",
- "معركة المرايا": "Battle of mirrors",
+ "معركة المرايا": "Mirror Battle",
  "🌐 لعب أونلاين": "🌐 Playing Online",
  "📜 سجل المعارك": "📜 Battle Log",
  "🔇 الصوت مكتوم": "🔇 Sound Muted",
@@ -298,7 +298,7 @@
  "ترقيات أبطال": "Heroes Upgrades",
  "تعبير: تصفيق": "Emote: Clap",
  "تعذّر البحث:": "Unable to search:",
- "جنون الإكسير": "Elixir madness",
+ "جنون الإكسير": "Elixir Madness",
  "خطوات ذهبية:": "Golden steps:",
  "راكب الخنزير": "Hog Rider",
  "رامية السهام": "Archers",
@@ -323,22 +323,22 @@
  "دليل اللعبة": "Game Guide",
  "زمرد الغابة": "Forest Emerald",
  "سجل المعارك": "Battle Log",
- "سقوط الجنود": "Soldiers fall",
+ "سقوط الجنود": "Random Troop Drop",
  "صندوق جوائز": "Reward Chest",
  "ضرر القنبلة": "Bomb damage",
  "طريق الكؤوس": "Trophy Road",
  "ظل الأساطير": "Legendary Shadow",
  "فرسان العرب": "Arab Knights",
  "مباراة ودية": "Friendly Match",
- "معركة عادية": "Ordinary battle",
+ "معركة عادية": "Normal Battle",
  "من 7 جاهزة!": "From 7 ready!",
  "نقطة إضافية": "Extra point",
  "🤖 ضد الذكاء": "🤖 vs AI",
  "اسم اللاعب": "Player Name",
- "بحث عن خصم": "Find Opponent",
+ "بحث عن خصم": "Find Players",
  "بدون قبيلة": "No Clan",
  "برج الجحيم": "Inferno Tower",
- "تحدي السحب": "Drag Challenge",
+ "تحدي السحب": "Draft Challenge",
  "تعبير: تاج": "Emote: Crown",
  "تعبير: ضحك": "Emote: Laugh",
  "تم استلام:": "Received:",
@@ -582,7 +582,13 @@
  "الحد الأقصى": "Max",
  "سلسلة": "Win streak",
  "خطوات ذهبية": "Golden steps",
- "تم الوصول": "Reached"
+ "تم الوصول": "Reached",
+ "تحتاج 4 بطاقات على الأقل للعب أونلاين.": "You need at least 4 cards to play online.",
+ "تحتاج 4 بطاقات على الأقل للعب أونلاين": "You need at least 4 cards to play online",
+ "سيُكمل الناقص ببوتات خلال": "bots fill empty slots in",
+ "🌐 لعب أونلاين (2 ضد 2)": "🌐 Play Online (2v2)",
+ "تحتاج 4 بطاقات فقط. ادخل الطابور للعب مع لاعبين حقيقيين عبر Socket.io — وإذا لم يكتمل العدد يُكمل الناقص ببوتات تلقائياً.": "You only need 4 cards. Join the queue to play with real players via Socket.io — if the lobby is not full, bots fill the empty slots automatically.",
+ "بحث عن لاعبين": "Find Players"
 };
   const RULES = [["^التشكيلة: (\\d+)/8$", "Deck: $1/8"], ["^المكافآت: (\\d+)/10$", "Rewards: $1/10"], ["^المستوى (\\d+): (.*)$", "Level $1: $2"], ["^المستوى (\\d+)$", "Level $1"], ["^مستوى (\\d+)$", "Level $1"], ["^أفضل كؤوس الموسم: (\\d+) 🏆 · الخطوات الذهبية: (\\d+) ✨$", "Best season trophies: $1 🏆 · Golden steps: $2 ✨"], ["^أفضل كؤوس الموسم: (\\d+)$", "Best season trophies: $1"], ["^أفضل كؤوس الموسم: (\\d+)(.*)$", "Best season trophies: $1$2"], ["^الخطوات الذهبية: (\\d+)$", "Golden steps: $1"], ["^خطوات ذهبية: (\\d+)$", "Golden steps: $1"], ["^خطوات ذهبية: (\\d+) · سلسلة: (\\d+)$", "Golden steps: $1 · Win streak: $2"], ["^خطوات ذهبية: (\\d+) · سلسلة انتصارات: (\\d+)$", "Golden steps: $1 · Win streak: $2"], ["^الفوز: (\\d+)/5$", "Wins: $1/5"], ["^التقدم: (\\d+)/5 انتصارات$", "Progress: $1/5 wins"], ["^الفوز: (\\d+)/5 انتصارات$", "Wins: $1/5"], ["^اليوم (\\d+)$", "Day $1"], ["^استلام اليوم (\\d+)$", "Claim Day $1"], ["^الرتبة (\\d+): (.*)$", "Rank $1: $2"], ["^الرتبة (\\d+)$", "Rank $1"], ["^ينقص (\\d+) بطاقات لإكمال التشكيلة \\(٨ بطاقات\\)$", "$1 cards missing to complete the deck (8 cards)"], ["^(وحدة|تعويذة) · المستوى (\\d+) \\(أقصى مستوى\\)$", "$1 · Level $2 (Max Level)"], ["^(وحدة|تعويذة) · المستوى (\\d+)$", "$1 · Level $2"], ["^ترقية · (\\d+) ذهب$", "Upgrade · $1 Gold"], ["^ترقية 💰(\\d+)$", "Upgrade 💰$1"], ["^([\\d,]+) ذهب$", "$1 Gold"], ["^([\\d,]+) (?:جوهرة|جواهر)$", "$1 Gems"], ["^([\\d,]+) بطاقات? ترقية$", "$1 Upgrade Cards"], ["^\\+?(\\d+) تاج Pass$", "+$1 Pass Crowns"], ["^💰 (\\d+) ذهب · 👑 (\\d+) ترقيات أبطال · 🎁 (\\d+) صندوق$", "💰 $1 Gold · 👑 $2 Champion Upgrades · 🎁 $3 Chests"], ["^(\\d+)\\+ كأس 🔒$", "$1+ Trophies 🔒"], ["^(\\d+) كأس 🔒$", "$1 Trophies 🔒"], ["^([\\d,]+) كأس$", "$1 Trophies"], ["^⭐ \\+(\\d+) نقطة(?: مهام)?$", "⭐ +$1 Quest Points"], ["^(\\d+)\\s*/\\s*100 نقطة مهام$", "$1 / 100 Quest Points"], ["^(\\d+) / (\\d+) نقطة مهام$", "$1 / $2 Quest Points"], ["^يتطلب (\\d+) نقطة إضافية$", "Needs $1 more points"], ["^طريق الكؤوس - الساحة (\\d+): (.*)$", "Trophy Road - Arena $1: $2"], ["^الساحة (\\d+): (.*)$", "Arena $1: $2"], ["^الجولة (\\d+) من 4: اختر بطاقة لنفسك$", "Round $1 of 4: Pick a card for yourself"], ["^التيجان (\\d+-\\d+) · كؤوس ([+-]?\\d+) · ذهب \\+?(-?\\d+) · (.+)$", "Crowns $1 · Trophies $2 · Gold +$3 · $4"], ["^التيجان (\\d+-\\d+) · ذهب \\+?(-?\\d+) · (.+)$", "Crowns $1 · Gold +$2 · $3"], ["^(.+): \\+(\\d+) مستوى$", "$1: +$2 Level"], ["^الوقت الإضافي (\\d+)s$", "Overtime $1s"], ["^(.+) · (سهل|متوسط|أسطوري): المعركة بدأت!$", "$1 · $2: Battle Start!"], ["^معسكر التدريب الحر · (.*)$", "Free Training · $1"], ["^سلسلة دخول متواصلة: (\\d+) يوم — مكافأة اليوم (\\d+) من 7 جاهزة!$", "Login streak: $1 days — Day $2 of 7 reward is ready!"], ["^فريقك: (\\S+)$", "Your team: $1"], ["^فتحة (\\d+)$", "Slot $1"], ["^(\\d+) يوم$", "$1 days"], ["^(\\d+) / (\\d+) نقطة$", "$1 / $2 pts"], ["^([+-]?\\d+) كأس$", "$1 Trophies"], ["^المستوى (\\d+) · ", "Level $1 · "], ["^مستوى (\\d+) · ", "Level $1 · "]];
   const PHRASES = [["تستهدف المباني والأبراج فقط", "targets buildings only"], ["وحدة قتال قريبة المدى", "melee unit"], ["تسحق الوحدات الأرضية", "crushes ground troops"], ["ضد الذكاء الاصطناعي", "vs AI"], ["وحدة بعيدة المدى", "ranged unit"], ["الذكاء الاصطناعي", "AI"], ["بطل بقدرة خارقة", "Champion"], ["تقفز فوق النهر", "jumps the river"], ["تجمّد الأهداف", "freezes enemies"], ["المعركة تبدأ!", "Battle Start!"], ["المعركة بدأت!", "Battle started!"], ["الوقت الإضافي", "Overtime"], ["تدفع الأعداء", "knocks enemies back"], ["تأثير مستمر", "lasts"], ["نقاط المهام", "Quest Points"], ["الحد الأقصى", "Max"], ["مبنى دفاعي", "defensive building"], ["ضرر جماعي", "area damage"], ["تصيب أقوى", "hits the strongest"], ["نقطة مهام", "Quest Points"], ["ضد الذكاء", "vs AI"], ["تم الوصول", "Reached"], ["البطاقات", "Cards"], ["المكافآت", "Rewards"], ["المكافأة", "reward"], ["المفتوحة", "Unlocked"], ["الجواهر", "Gems"], ["التيجان", "Crowns"], ["المستوى", "Level"], ["البطاقة", "Card"], ["المعركة", "Battle"], ["أونلاين", "Online"], ["الصندوق", "Chest"], ["الساحات", "arenas"], ["المتحدي", "Challenger"], ["الأبطال", "Champions"], ["المتبقي", "remaining"], ["المملكة", "kingdom"], ["تستدعي", "spawns"], ["تعويذة", "Spell"], ["الكؤوس", "Trophies"], ["بطاقات", "cards"], ["استلام", "Claim"], ["التالي", "Next"], ["السابق", "Back"], ["أسطوري", "Legendary"], ["مكافأة", "reward"], ["مكافآت", "rewards"], ["الموسم", "season"], ["المهام", "Quests"], ["الساحة", "Arena"], ["الرتبة", "Rank"], ["ترقيات", "Upgrades"], ["الجولة", "Round"], ["القائد", "Leader"], ["اللاعب", "Player"], ["مفتوحة", "unlocked"], ["أهداف", "targets"], ["أفراد", "units"], ["غوبلن", "Goblins"], ["الذهب", "Gold"], ["جواهر", "Gems"], ["جوهرة", "Gems"], ["تيجان", "crowns"], ["مستوى", "Level"], ["بطاقة", "card"], ["معركة", "battle"], ["خسارة", "Defeat"], ["تعادل", "Draw"], ["اليوم", "Day"], ["الخصم", "Opponent"], ["فريقك", "Your team"], ["مفتوح", "Open"], ["فارغة", "Empty"], ["مقفلة", "Locked"], ["إلغاء", "Cancel"], ["إغلاق", "Close"], ["متوسط", "Medium"], ["صندوق", "Chest"], ["ساحات", "arenas"], ["الرتب", "ranks"], ["أبطال", "Champions"], ["ترقية", "Upgrade"], ["الوقت", "Time"], ["نقطة", "points"], ["كؤوس", "Trophies"], ["أزرق", "Blue"], ["أحمر", "Red"], ["جاهز", "Ready"], ["مغلق", "Locked"], ["مقفل", "Locked"], ["نقاط", "points"], ["أفضل", "Best"], ["مهام", "quests"], ["ساحة", "arena"], ["اختر", "Pick"], ["اضغط", "Tap"], ["لاعب", "player"], ["ذهب", "Gold"], ["تاج", "crown"], ["فوز", "Victory"], ["يوم", "days"], ["حفظ", "Save"], ["نعم", "Yes"], ["سهل", "Easy"], ["كأس", "Trophies"], ["بطل", "Champion"], ["أنت", "You"], ["لا", "No"]];
@@ -709,7 +715,7 @@
     lang = (lang === 'en') ? 'en' : 'ar';
     if(typeof SAVE !== 'undefined' && SAVE){
       SAVE.lang = lang;
-      if(persist !== false && typeof saveGame === 'function'){ try{ saveGame(); }catch(e){} }
+      if(persist !== false){ SAVE.langChosen = true; if(typeof saveGame === 'function'){ try{ saveGame(); }catch(e){} } }
     }
     LANG = lang;
     var html = document.documentElement;

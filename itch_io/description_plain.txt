@@ -13,12 +13,12 @@ FEATURES
 • Legendary League — 6 ranks from Challenger I to Ultimate Champion, Golden Step protection, promotion rewards and a World Top 10 leaderboard (unlocks at 1,100 trophies).
 • 8 Special Events — Elixir Madness, Random Troop Drop, Sudden Death, Random Draft, 7x Elixir, Mirror Battle, Elixir Clash in the Center and Touchdown Mode. Play against AI or online.
 • Daily Quests & Rewards — 4 daily quests from a pool of 10, a 100-point Royal Quest Chest, Pass Royale (10 tiers), 7-Day Login Rewards, a Daily Gift and Victory Chests.
-• Online 2v2 Multiplayer — real-time matches powered by Socket.io. Team up with friends or match with players online. (Requires a complete 8-card deck and 4 players.)
+• Online 2v2 Multiplayer — real-time matches powered by Socket.io. Team up with friends or queue solo: you only need a 4-card deck (up to 8 cards), and if the lobby is not full after 7 seconds, AI bots fill the empty slots automatically.
 • Clan System — clan chat, card requests, gold donations and friendly battles.
 • Tower Skins — 6 royal themes to customize your towers.
 • Free Training Sandbox — infinite Elixir, passive opponent, no rewards lost: test any deck freely.
 • Royal Battle Experience — battle intro banner, animated unit sprites, champion ability button, emote bubbles with opponent replies, audio mute toggle, Web Audio sound effects and a glowing Victory / Defeat end screen with crowns and rewards.
-• Two Languages — full English (LTR) and Arabic (RTL) interface with a one-click language switch.
+• Two Languages — full English (LTR, default on first launch) and Arabic (RTL) interface with a one-click language switch.
 • Fully Offline Single-Player — Phaser 3, Cairo font and all assets are bundled locally. No internet is needed for AI battles, events or the sandbox; internet is only required for online multiplayer.
 • No External Dependencies — the Windows installer includes a private Node.js runtime. No Node.js, no browser extensions, no extra downloads.
 
@@ -29,7 +29,7 @@ HOW TO PLAY
 • Destroy enemy towers to earn crowns. Destroy the enemy King's Tower for an instant 3-crown victory.
 • Enemies wake the King's Tower when it is damaged — time your push carefully.
 • Every card has its own role: tanks absorb tower fire, ranged troops deal damage from behind, spells clear swarms and Champions provide powerful abilities.
-• You start with a 4-card deck. Win battles to earn trophies; new arenas unlock additional cards and your deck grows automatically to 8 cards at 250 trophies.
+• You start with a 4-card deck. Win battles to earn trophies; new arenas unlock additional cards and your deck grows automatically to 8 cards at 250 trophies. Online play accepts any deck of 4–8 cards, and bots complete teams when needed.
 
 CONTROLS
 
@@ -81,7 +81,7 @@ TROUBLESHOOTING
 • The page does not open / connection refused: make sure the Crown Clash Server window is still running, wait 2–3 seconds and refresh http://localhost:3000.
 • Port 3000 already in use: close other game/server windows using that port and launch again.
 • Game looks outdated after an update: hard refresh with Ctrl + F5.
-• Online search keeps waiting: online matchmaking is 2v2 (4 players) and requires a full 8-card deck.
+• Online search keeps waiting: online matchmaking is 2v2 and requires at least 4 cards in your deck. It waits up to 7 seconds for real players, then fills the remaining slots with bots and starts automatically.
 • Reset progress: clear site data / local storage for localhost:3000 (key clashCards_save_v1).
 
 VERSION 1.0.50
