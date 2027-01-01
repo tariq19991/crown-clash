@@ -1,6 +1,8 @@
 # Crown Clash — Card Battle Game
 
 **Live Online Demo (Render):** https://crown-clash-w7is.onrender.com  
+**itch.io Page:** https://tariq1999.itch.io/crown-clash  
+**Game Jolt Page:** https://gamejolt.com/games/crown-clash/1143924  
 **GitHub Repository:** https://github.com/tariq19991/crown-clash  
 **Windows Installer (GitHub Release):** https://github.com/tariq19991/crown-clash/releases/latest/download/CrownClash_Setup_1.0.50.exe
 
