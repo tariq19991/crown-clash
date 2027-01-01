@@ -1,5 +1,10 @@
 # دليل النشر على GitHub و Render — صراع التيجان | Crown Clash
 
+> **الحالة: تم النشر بنجاح ✅**
+> - **GitHub:** https://github.com/tariq19991/crown-clash
+> - **الرابط المباشر (Render):** https://crown-clash-w7is.onrender.com
+> - **فحص الصحة:** https://crown-clash-w7is.onrender.com/healthz
+
 هذا الدليل يشرح رفع المشروع إلى GitHub ثم نشره كخدمة ويب مجانية على Render والحصول على رابط لعب أونلاين يعمل على أي نطاق (Domain).
 
 ---

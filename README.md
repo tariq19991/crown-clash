@@ -1,5 +1,8 @@
 # Crown Clash — Card Battle Game
 
+**Live Online Demo (Render):** https://crown-clash-w7is.onrender.com  
+**GitHub Repository:** https://github.com/tariq19991/crown-clash
+
 **Version:** 1.0.50  
 **Developer:** Tariq Elghol  
 **Contact:** gm@futuresparkjo.com
