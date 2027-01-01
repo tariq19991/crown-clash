@@ -1,0 +1,14 @@
+Crown Clash — itch.io Image Captions (upload screenshots in this order)
+
+1. 01_main_menu.png          — Main Menu — profile, Pass Royale, Trophy Road and chests
+2. 02_card_collection.png    — 30-card collection, Tower Skins and Free Training Sandbox
+3. 03_events_and_modes.png   — 8 Special Events vs AI or Online
+4. 04_trophy_road.png        — Trophy Road — 7 arenas to unlock
+5. 05_battle_gameplay.png    — Live real-time battle gameplay
+6. 06_victory_screen.png     — Royal Victory screen with crowns and rewards
+7. 07_daily_quests.png       — Daily Quests & the Royal Quest Chest
+8. 08_legendary_league.png   — Legendary League — 6 ranks and World Top 10
+9. 09_game_guide.png         — Built-in interactive game guide
+
+Cover: cover_1260x1000.png (or cover_630x500.png)
+Download to upload: ../CrownClash_Setup_1.0.50.exe (Windows, version 1.0.50, ~88 MB)

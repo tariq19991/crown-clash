@@ -1,0 +1,20 @@
+# Render Blueprint for Crown Clash — Card Battle Game
+# Deploy guide: https://render.com/docs/blueprint-spec
+#
+# How to use:
+#   1. Push this repository to GitHub.
+#   2. Render Dashboard -> New + -> Blueprint -> select the repository.
+#   3. Render detects this render.yaml and creates the free Web Service below.
+services:
+  - type: web
+    name: crown-clash
+    runtime: node
+    plan: free
+    region: frankfurt
+    autoDeploy: true
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production

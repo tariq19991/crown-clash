@@ -1,0 +1,104 @@
+CROWN CLASH — CARD BATTLE GAME
+Build your deck. Rule the arena.
+
+Crown Clash is a fast-paced real-time card battle game for Windows. Collect 30 unique cards, unlock 7 arenas, master 4 Champions with game-changing abilities, and battle the AI or real players online — all wrapped in a polished royal interface available in English and Arabic.
+
+Whether you have five minutes or five hours, every match is a tense duel of Elixir management, card placement and clever counters.
+
+FEATURES
+
+• 30 Cards — 19 troops & buildings, 4 Champions and 7 spells, balanced to Tournament Standard with +10% HP and damage per upgrade level (max level 11).
+• 4 Champions with Special Abilities — Little Prince, Golden Knight, Archer Queen and Barbarian King. Trigger their unique ability at the perfect moment to flip a battle.
+• 7 Arenas & Trophy Road — progress from Training Camp to Legendary Arena. Each arena has its own battlefield theme and unlocks new cards.
+• Legendary League — 6 ranks from Challenger I to Ultimate Champion, Golden Step protection, promotion rewards and a World Top 10 leaderboard (unlocks at 1,100 trophies).
+• 8 Special Events — Elixir Madness, Random Troop Drop, Sudden Death, Random Draft, 7x Elixir, Mirror Battle, Elixir Clash in the Center and Touchdown Mode. Play against AI or online.
+• Daily Quests & Rewards — 4 daily quests from a pool of 10, a 100-point Royal Quest Chest, Pass Royale (10 tiers), 7-Day Login Rewards, a Daily Gift and Victory Chests.
+• Online 2v2 Multiplayer — real-time matches powered by Socket.io. Team up with friends or match with players online. (Requires a complete 8-card deck and 4 players.)
+• Clan System — clan chat, card requests, gold donations and friendly battles.
+• Tower Skins — 6 royal themes to customize your towers.
+• Free Training Sandbox — infinite Elixir, passive opponent, no rewards lost: test any deck freely.
+• Royal Battle Experience — battle intro banner, animated unit sprites, champion ability button, emote bubbles with opponent replies, audio mute toggle, Web Audio sound effects and a glowing Victory / Defeat end screen with crowns and rewards.
+• Two Languages — full English (LTR) and Arabic (RTL) interface with a one-click language switch.
+• Fully Offline Single-Player — Phaser 3, Cairo font and all assets are bundled locally. No internet is needed for AI battles, events or the sandbox; internet is only required for online multiplayer.
+• No External Dependencies — the Windows installer includes a private Node.js runtime. No Node.js, no browser extensions, no extra downloads.
+
+HOW TO PLAY
+
+• Drag a card from your hand onto your half of the arena to deploy it. Your hand holds 4 cards and previews the next card.
+• Spend Elixir to play cards. Elixir regenerates over time and flows twice as fast in the last minute.
+• Destroy enemy towers to earn crowns. Destroy the enemy King's Tower for an instant 3-crown victory.
+• Enemies wake the King's Tower when it is damaged — time your push carefully.
+• Every card has its own role: tanks absorb tower fire, ranged troops deal damage from behind, spells clear swarms and Champions provide powerful abilities.
+• You start with a 4-card deck. Win battles to earn trophies; new arenas unlock additional cards and your deck grows automatically to 8 cards at 250 trophies.
+
+CONTROLS
+
+• Select / deploy a card: click or drag a card from your hand, then click the arena (keys 1–4 also select cards)
+• Champion ability: ability button above the Elixir bar
+• Emotes: emote button (💬) → choose 👑 😂 😭 🔥
+• Mute / unmute: speaker button (🔊 / 🔇) in the battle HUD
+• Surrender: Surrender button in the battle HUD
+
+INSTALLATION (WINDOWS)
+
+1. Download CrownClash_Setup_1.0.50.exe.
+2. Run the installer. If Windows SmartScreen shows a warning because the installer is not code-signed, click More info → Run anyway.
+3. Follow the Crown Clash Setup wizard: Welcome → choose install folder and shortcuts → Install → Finish.
+4. Launch Crown Clash from the Desktop or Start Menu shortcut. The game starts a small local server (minimized Crown Clash Server window) and opens in its own app window using Edge/Chrome app mode — no browser tabs or address bar.
+5. Keep the minimized server window open while playing; closing it stops the game.
+
+Requirements: Windows 10 or 11 (64-bit), ~250 MB free disk space. A Chromium-based browser (Microsoft Edge or Google Chrome) is recommended for the dedicated app window; otherwise the game opens in your default browser. Internet is only needed for online multiplayer.
+
+Silent install (optional):
+CrownClash_Setup_1.0.50.exe /S /D=C:\Path\To\CrownClash
+
+Uninstall: Start Menu → Uninstall Crown Clash, or delete the shortcuts and installation folder.
+
+Run from source (developers): install Node.js 18+, run npm install, then npm start (or Launch Crown Clash.bat) and open http://localhost:3000.
+
+SYSTEM REQUIREMENTS
+
+• OS: Windows 10 / 11 (64-bit)
+• Disk: ~250 MB free space
+• Display: 1280×720 or higher (portrait-friendly UI)
+• Browser: Microsoft Edge or Google Chrome recommended
+• Internet: Only for online multiplayer
+
+SCREENSHOTS
+
+1. Main Menu — Your profile, Pass Royale, Trophy Road, Legendary League and chest slots.
+2. Card Collection — 30 cards, deck builder, Tower Skins and Free Training Sandbox.
+3. Events & Challenges — 8 special events playable vs AI or Online.
+4. Trophy Road — 7 arenas from Training Camp to Legendary Arena.
+5. Battle Gameplay — Live real-time battle with troops, towers, Elixir bar and card hand.
+6. Royal Victory Screen — Glowing victory banner, three crowns, Reward Chest, Trophies and Gold.
+7. Daily Quests & Challenges — Complete quests, earn points and claim the Royal Quest Chest.
+8. Legendary League — 6 ranks, promotion rewards and World Top 10 leaderboard.
+9. Interactive Game Guide — Built-in guide that teaches the game in under a minute.
+
+TROUBLESHOOTING
+
+• The page does not open / connection refused: make sure the Crown Clash Server window is still running, wait 2–3 seconds and refresh http://localhost:3000.
+• Port 3000 already in use: close other game/server windows using that port and launch again.
+• Game looks outdated after an update: hard refresh with Ctrl + F5.
+• Online search keeps waiting: online matchmaking is 2v2 (4 players) and requires a full 8-card deck.
+• Reset progress: clear site data / local storage for localhost:3000 (key clashCards_save_v1).
+
+VERSION 1.0.50
+
+• Full English + Arabic localization with automatic RTL/LTR switching.
+• Royal Victory / Defeat end screen with crowns and rewards.
+• Emote bubbles (👑 😂 😭 🔥) with opponent replies and audio toggle.
+• Offline single-player: Phaser 3 and Cairo font bundled locally.
+• Dedicated app window launch (Edge/Chrome app mode).
+• 8 special events, daily quests, Pass Royale, 7-Day Login Rewards, Tower Skins, Free Training Sandbox.
+• Windows installer with bundled Node.js runtime.
+
+CREDITS & CONTACT
+
+Crown Clash — Card Battle Game
+Version 1.0.50
+Developer: Tariq Elghol
+Email: gm@futuresparkjo.com
+
+Thank you for playing! If you enjoy Crown Clash, please leave a comment or share your favourite deck and Champion.

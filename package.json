@@ -1,0 +1,19 @@
+{
+  "name": "crown-clash",
+  "version": "1.0.50",
+  "description": "صراع التيجان | Crown Clash — لعبة بطاقات واستراتيجية عربية مستوحاة من Clash Royale (1 ضد 1 و2 ضد 2 أونلاين)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "author": "Tariq Elghol <gm@futuresparkjo.com>",
+  "license": "UNLICENSED"
+}

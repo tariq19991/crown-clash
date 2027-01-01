@@ -1,0 +1,54 @@
+# ---- Dependencies ----
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ---- Build artifacts / installers ----
+CrownClash_Setup_*.exe
+*.exe
+*.msi
+*.dmg
+*.AppImage
+installer/_payload_build/
+installer/payload.zip
+dist/
+build/
+out/
+
+# ---- Environment & secrets ----
+.env
+.env.*
+*.pem
+*.key
+
+# ---- Logs & temporary files ----
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+npm-debug.log*
+
+# ---- Caches ----
+.cache/
+.npm/
+.parcel-cache/
+.eslintcache
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+assets/__MACOSX/
+
+# ---- Editors / IDEs ----
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
