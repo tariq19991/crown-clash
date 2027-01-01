@@ -9,7 +9,7 @@ const { Battle, createAI, W, H, DT, CARD_IDS, UNITS } = require('./engine');
 const PORT = process.env.PORT || 3000;
 const ROOM_SIZE = 4;                       // 2 vs 2
 const TICK_MS = Math.round(DT * 1000);     // 50 ms: the battle runs on the server at 20 steps per second
-const BOT_FILL_DELAY_MS = 7000;            // wait up to 7 s for real players, then fill the empty slots with bots
+const BOT_FILL_DELAY_MS = 15000;           // wait up to 15 s for real players, then fill the empty slots with bots
 const EMOTES = new Set(['👑', '😂', '😭', '🔥', '👏']);
 const MODES = new Set([
   'normal', 'elixirMadness', 'suddenDrop', 'suddenDeath', 'draft',

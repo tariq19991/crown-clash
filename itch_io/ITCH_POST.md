@@ -45,7 +45,7 @@ Whether you have five minutes or five hours, every match is a tense duel of Elix
 - **Legendary League** — 6 ranks from Challenger I to Ultimate Champion, Golden Step protection, promotion rewards and a World Top 10 leaderboard (unlocks at 1,100 trophies).
 - **8 Special Events** — Elixir Madness, Random Troop Drop, Sudden Death, Random Draft, 7x Elixir, Mirror Battle, Elixir Clash in the Center and Touchdown Mode. Play against AI or online.
 - **Daily Quests & Rewards** — 4 daily quests from a pool of 10, a 100-point Royal Quest Chest, Pass Royale (10 tiers), 7-Day Login Rewards, a Daily Gift and Victory Chests.
-- **Online 2v2 Multiplayer** — real-time matches powered by Socket.io. Team up with friends or queue solo: you only need a **4-card deck** (up to 8 cards), and if the lobby is not full after 7 seconds, AI bots fill the empty slots automatically. The Windows app and the web version share the same online server, so desktop and browser players can match together.
+- **Online 2v2 Multiplayer** — real-time matches powered by Socket.io. Team up with friends or queue solo: you only need a **4-card deck** (up to 8 cards), and if the lobby is not full after 15 seconds, AI bots fill the empty slots automatically. The Windows app and the web version share the same online server, so desktop and browser players can match together.
 - **Clan System** — clan chat, card requests, gold donations and friendly battles.
 - **Tower Skins** — 6 royal themes to customize your towers.
 - **Free Training Sandbox** — infinite Elixir, passive opponent, no rewards lost: test any deck freely.
@@ -120,7 +120,7 @@ CrownClash_Setup_1.0.50.exe /S /D=C:\Path\To\CrownClash
 - **The page does not open / connection refused:** make sure the **Crown Clash Server** window is still running, wait 2–3 seconds and refresh `http://localhost:3000`.
 - **Port 3000 already in use:** close other game/server windows using that port and launch again.
 - **Game looks outdated after an update:** hard refresh with **Ctrl + F5**.
-- **Online search keeps waiting:** online matchmaking is 2v2 and requires at least 4 cards in your deck. It waits up to 7 seconds for real players, then fills the remaining slots with bots and starts automatically.
+- **Online search keeps waiting:** online matchmaking is 2v2 and requires at least 4 cards in your deck. It waits up to 15 seconds for real players, then fills the remaining slots with bots and starts automatically.
 - **Reset progress:** clear site data / local storage for `localhost:3000` (key `clashCards_save_v1`).
 
 ## Version 1.0.50

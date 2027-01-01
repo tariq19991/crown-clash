@@ -75,7 +75,7 @@ If you prefer to run the game directly from the project folder:
 
 ### Multiplayer on your local network
 
-Players on the same network can open `http://<your-computer-ip>:3000` in their browser. Online matchmaking uses Socket.io for a **2 vs 2** match and every player needs only a **4-card deck** (up to 8 cards). If fewer than 4 real players are waiting, the server fills the empty slots with AI bots after **7 seconds**, so you can always start a match. The installed Windows app (and copies opened from `localhost` or a LAN address) automatically connects to the public online server `https://crown-clash-w7is.onrender.com`, so desktop and web players share the same matchmaking queue.
+Players on the same network can open `http://<your-computer-ip>:3000` in their browser. Online matchmaking uses Socket.io for a **2 vs 2** match and every player needs only a **4-card deck** (up to 8 cards). If fewer than 4 real players are waiting, the server fills the empty slots with AI bots after **15 seconds**, so you can always start a match. The installed Windows app (and copies opened from `localhost` or a LAN address) automatically connects to the public online server `https://crown-clash-w7is.onrender.com`, so desktop and web players share the same matchmaking queue.
 
 ### Install as an app on phones (PWA)
 
@@ -136,7 +136,7 @@ The interface starts in **English (left-to-right)** by default, including after 
 | Browser does not open / "can't connect" | Make sure the **Crown Clash Server** window is running. Wait 2–3 seconds and refresh `http://localhost:3000`. |
 | Port 3000 already in use | Close any other game/server window using port 3000, then launch again. |
 | The page looks outdated after an update | Hard refresh with **Ctrl + F5**. |
-| Online "Find Players" keeps searching | Matchmaking waits up to **7 seconds** for real players and then fills the remaining slots with bots. Check the waiting message for the countdown; if an error appears, make sure you have at least **4 cards** in your deck. |
+| Online "Find Players" keeps searching | Matchmaking waits up to **15 seconds** for real players and then fills the remaining slots with bots. Check the waiting message for the countdown; if an error appears, make sure you have at least **4 cards** in your deck. |
 | Online button disabled / message about 4 cards | Keep at least **4 cards** in your deck (Cards tab). Decks of 4–8 cards are all accepted online. |
 | Language looks reversed | Use the **EN / ع** button in the top bar to switch direction; clear cache or press Ctrl+F5 if needed. |
 | Reset progress | Open Settings in your browser's site data for `localhost:3000` and delete the local storage key `clashCards_save_v1` (this clears coins, cards, trophies, quests and settings). |
@@ -190,7 +190,7 @@ Quick start:
 2. On <https://dashboard.render.com> choose **New + → Blueprint**, select the repository and click **Apply**.
 3. Open the generated URL (for example `https://crown-clash.onrender.com`). Online multiplayer works through Socket.io on the same domain.
 
-> Free Render services sleep after ~15 minutes of inactivity, so the first visit may take 30–60 seconds. Multiplayer rooms live in server memory. Online matchmaking is 2v2: every player needs only **4 cards** (up to 8), and if fewer than 4 real players are waiting the server fills the empty slots with bots after **7 seconds**.
+> Free Render services sleep after ~15 minutes of inactivity, so the first visit may take 30–60 seconds. Multiplayer rooms live in server memory. Online matchmaking is 2v2: every player needs only **4 cards** (up to 8), and if fewer than 4 real players are waiting the server fills the empty slots with bots after **15 seconds**.
 
 ## 9. Credits & Contact
 
